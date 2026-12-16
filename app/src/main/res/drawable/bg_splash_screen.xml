@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Deep royal blue base gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:endColor="#02194D"
+                android:centerColor="#052E7D"
+                android:startColor="#0946B8"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Bottom right sweeping wave layer -->
+    <item android:top="340dp">
+        <vector
+            android:width="400dp"
+            android:height="420dp"
+            android:viewportWidth="400"
+            android:viewportHeight="420">
+
+            <path
+                android:fillColor="#182D8CFF"
+                android:pathData="M0,120 C120,40 260,90 400,20 L400,420 L0,420 Z" />
+
+            <path
+                android:fillColor="#144EA6FF"
+                android:pathData="M0,210 C150,150 280,230 400,150 L400,420 L0,420 Z" />
+
+            <!-- Subtle background medical cross on left -->
+            <path
+                android:fillColor="#16010C29"
+                android:pathData="M56,52 H72 V68 H88 V84 H72 V100 H56 V84 H40 V68 H56 Z" />
+        </vector>
+    </item>
+
+</layer-list>

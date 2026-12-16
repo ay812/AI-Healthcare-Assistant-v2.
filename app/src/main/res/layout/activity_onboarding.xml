@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainOnboarding"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:orientation="vertical">
+
+    <!-- Upper Doctor Illustration -->
+    <ImageView
+        android:id="@+id/ivOnboardingDoctor"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.15"
+        android:contentDescription="Doctor with tablet and stethoscope"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img_onboarding_doctor" />
+
+    <!-- Lower Content Section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:id="@+id/tvOnboardTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="2dp"
+            android:text="Your Health,\nOur Priority"
+            android:textColor="#0B192C"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvOnboardDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingExtra="3dp"
+            android:text="Get AI-powered health insights, find trusted doctors and book appointments easily."
+            android:textColor="#475569"
+            android:textSize="15sp" />
+
+        <!-- Page Indicator Dots -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/dotOne"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="#0F52BA" />
+
+            <View
+                android:id="@+id/dotTwo"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="#93C5FD" />
+
+            <View
+                android:id="@+id/dotThree"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="#93C5FD" />
+        </LinearLayout>
+
+        <!-- Primary Next Button -->
+        <Button
+            android:id="@+id/btnNextOnboard"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#0F52BA"
+            android:text="Next  →"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- Skip Option -->
+        <TextView
+            android:id="@+id/tvSkipOnboard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:paddingVertical="6dp"
+            android:text="Skip"
+            android:textColor="#334155"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="245dp"
+    android:viewportWidth="360"
+    android:viewportHeight="245">
+
+    <!-- Back curved wave -->
+    <path
+        android:fillColor="#1A3BA3FF"
+        android:pathData="M0,74 C105,18 235,64 360,16 L360,245 L0,245 Z" />
+
+    <!-- Foreground curved wave -->
+    <path
+        android:fillColor="#245CC7FF"
+        android:pathData="M0,126 C130,86 250,154 360,88 L360,245 L0,245 Z" />
+
+    <!-- Subtle faint medical cross on left -->
+    <path
+        android:fillColor="#1C021238"
+        android:pathData="M46,24 H57 V35 H68 V46 H57 V57 H46 V46 H35 V35 H46 Z" />
+
+    <!-- Stethoscope outer shadow tubing -->
+    <path
+        android:pathData="M196,120 C248,68 318,96 294,152 C272,202 176,196 122,174"
+        android:strokeColor="#041230"
+        android:strokeLineCap="round"
+        android:strokeWidth="12" />
+
+    <!-- Stethoscope highlighted tubing -->
+    <path
+        android:pathData="M196,120 C248,68 318,96 294,152 C272,202 176,196 122,174"
+        android:strokeColor="#1B3B73"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.5" />
+
+    <!-- Metallic Y-junction -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M188,116 A7,7 0,1 1,202,116 A7,7 0,1 1,188,116 Z" />
+
+    <!-- Binaural metal arms -->
+    <path
+        android:pathData="M126,172 L94,156 M122,178 L88,178"
+        android:strokeColor="#E2E8F0"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.8" />
+
+    <!-- Soft ear tips -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M82,152 A6.5,6.5 0,1 1,95,152 A6.5,6.5 0,1 1,82,152 Z" />
+
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M78,178 A6.5,6.5 0,1 1,91,178 A6.5,6.5 0,1 1,78,178 Z" />
+
+    <!-- Chestpiece outer ring -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M172,118 A24,24 0,1 1,220,118 A24,24 0,1 1,172,118 Z" />
+
+    <!-- Chestpiece brushed diaphragm -->
+    <path
+        android:fillColor="#F1F5F9"
+        android:pathData="M178,118 A18,18 0,1 1,214,118 A18,18 0,1 1,178,118 Z" />
+
+    <!-- Chestpiece center recess -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M186,118 A10,10 0,1 1,206,118 A10,10 0,1 1,186,118 Z" />
+</vector>

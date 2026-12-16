@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="ui_blue_deep">#042B7A</color>
+    <color name="ui_blue_primary">#0B57D0</color>
+    <color name="ui_blue_bright">#1976D2</color>
+    <color name="ui_cyan_ai">#18D2FF</color>
+    <color name="ui_bg_light">#F5F8FD</color>
+    <color name="ui_card_white">#FFFFFF</color>
+    <color name="ui_text_navy">#0F1E3A</color>
+    <color name="ui_text_slate">#5A6B85</color>
+    <color name="ui_border_soft">#E2E8F0</color>
+
+    <color name="cat_cardio_bg">#FDECEC</color>
+    <color name="cat_derma_bg">#EBF2FE</color>
+    <color name="cat_neuro_bg">#F3ECFE</color>
+    <color name="cat_pedia_bg">#FFF2E6</color>
+    <color name="cat_gp_bg">#E7F6FD</color>
+    <color name="cat_gyno_bg">#F6ECFE</color>
+
+    <color name="res_green_bg">#E4F6EA</color>
+    <color name="res_green_icon">#16A34A</color>
+    <color name="res_urgency_bg">#FBE8EA</color>
+    <color name="res_urgency_text">#B91C1C</color>
+    <color name="res_action_bg">#EAF2FE</color>
+</resources>

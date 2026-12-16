@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="196dp"
+    android:height="148dp"
+    android:viewportWidth="196"
+    android:viewportHeight="148">
+
+    <!-- Wide ambient blue halo -->
+    <path
+        android:fillColor="#1438B6FF"
+        android:pathData="M98,10 A64,64 0,1 1,98,138 A64,64 0,1 1,98,10 Z" />
+
+    <!-- Mid glow ring -->
+    <path
+        android:fillColor="#264EA6FF"
+        android:pathData="M98,22 A52,52 0,1 1,98,126 A52,52 0,1 1,98,22 Z" />
+
+    <!-- Core glass orb -->
+    <path
+        android:fillColor="#3A6FE8"
+        android:pathData="M98,32 A42,42 0,1 1,98,116 A42,42 0,1 1,98,32 Z" />
+
+    <!-- Left & right ECG waveform extensions -->
+    <path
+        android:pathData="M10,74 L48,74 L56,63 L64,84 L72,54 L80,88 L88,69 L94,74"
+        android:strokeColor="#66B8FFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+
+    <path
+        android:pathData="M102,74 L108,74 L116,69 L124,88 L132,54 L140,84 L148,63 L156,74 L186,74"
+        android:strokeColor="#66B8FFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+
+    <!-- Crisp medical cross -->
+    <path
+        android:fillColor="#E3F2FF"
+        android:pathData="M89,45 H107 V65 H127 V83 H107 V103 H89 V83 H69 V65 H89 Z" />
+
+    <!-- Heartbeat line inside cross -->
+    <path
+        android:pathData="M74,74 L85,74 L90,66 L96,82 L102,68 L107,74 L122,74"
+        android:strokeColor="#1D8CFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+</vector>

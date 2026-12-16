@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="190dp"
+    android:viewportWidth="240"
+    android:viewportHeight="190">
+
+    <!-- Soft background badge circle -->
+    <path
+        android:fillColor="#E6F0FF"
+        android:pathData="M120,16 A78,78 0,1 1,120,172 A78,78 0,1 1,120,16 Z" />
+
+    <!-- Inner accent ring -->
+    <path
+        android:fillColor="#CFE3FF"
+        android:pathData="M120,30 A64,64 0,1 1,120,158 A64,64 0,1 1,120,30 Z" />
+
+    <!-- Royal blue shield / medical card -->
+    <path
+        android:fillColor="#0F52BA"
+        android:pathData="M82,48 H158 A14,14 0,0 1,172,62 V126 A14,14 0,0 1,158,140 H82 A14,14 0,0 1,68,126 V62 A14,14 0,0 1,82,48 Z" />
+
+    <!-- White medical cross -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M112,68 H128 V86 H146 V102 H128 V120 H112 V102 H94 V86 H112 Z" />
+
+    <!-- Cyan pulse accent line -->
+    <path
+        android:pathData="M54,132 L88,132 L98,118 L108,146 L118,124 L126,132 L186,132"
+        android:strokeColor="#18D2FF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.5" />
+</vector>
