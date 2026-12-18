@@ -1,28 +1,300 @@
-chest
-pain
-heart
-breath
-tightness
-shortness
-skin
-rash
-itch
-itching
-red
-spots
-headache
-migraine
-dizzy
-dizziness
-head
-child
+abdomen
+ache
+ache low
+ache rash
+acidity
+acidity bloating
+acne
+acne breakout
+acne irregular
+after
+after medicine
+allergic
+allergic rash
+allergic reaction
+and
+and needles
+appetite
 baby
-kid
-fever
+balance
+bleeding
+bloating
+blood
+blood pressure
+body
+breath
+bumps
+burning
+cannot keep
+cardiac
+cardiac discomfort
+checkup
+checkup low
+checkup mild
+checkup missed
+checkup sleepiness
+chest
+chest ache
+chest discomfort
+chest heaviness
+chest pain
+chest pressure
+chest squeezing
+chest tightness
+child
+child barking
+child fever
+child sore
+child vomiting
+chills
+chills headache
+climbing
+climbing stairs
+clots
+cold
+congestion
+congestion cough
+congestion throat
+constipation
+constipation gas
 cough
-period
+cough congestion
+cough fatigue
+cough night
+cough runny
+cough sore
+cough wheezing
+cracked
+cracked skin
+cramp
+cramp discharge
 cramps
-pelvic
-sore
-throat
+cramps heavy
+cramps lower
+cramps nausea
+cramps stress
+crying
+crying fever
+crying vomiting
+cycle
+cycle cramps
+dandruff
+dandruff itching
+dark
+dark spots
+deep
+deep breath
+dehydration
+dehydration diaper
+delayed
+delayed period
+diaper
+diaper rash
+diarrhea
+diarrhea dehydration
+discharge
+discharge burning
+discharge itching
+discomfort
+discomfort fatigue
+dizziness
+dizziness period
+dizziness pounding
+dizziness sweating
+dizziness vertigo
+drooling
+drooling fever
+dry
+dry cough
+dry cracked
+dry itchy
+dry patches
+ear
+ear pain
+ear pulling
+eczema
+eczema dry
+elbows
+elevated
+elevated blood
+energy
+energy tiredness
+exertion
+exertion nausea
+eye
+face
+face lips
+fainting
+fainting feeling
+fast
+fast heartbeat
+fatigue
+fatigue ankle
+fatigue clots
+fatigue loss
+fatigue weakness
+feeding
+feeling
+feet
+fever
+fever child
+fever cough
+fever irritability
+fever shivering
+fever sweating
+fever toddler
+fingers
+fingers face
+flakes
+flaky
+flaky skin
+flow
+flow fatigue
 flu
+flu chills
+fluids
+fluttering
+fluttering heart
+fog
+fog headache
+forehead
+fungal
+fungal patch
+gas
+gas crying
+general
+general checkup
+general weakness
+hands
+hands feet
+headache
+headache chest
+headache fatigue
+headache fever
+headache migraine
+headache nausea
+headache neck
+headache shoulder
+headache sinus
+headache stiff
+headache stomach
+headache vomiting
+heart
+heart racing
+heart skipped
+heartbeat
+heartbeat mild
+heartbeat palpitations
+heaviness
+heavy
+heavy bleeding
+heavy menstrual
+high
+high blood
+high bp
+high fever
+hives
+hives allergic
+hives face
+hormonal
+hormonal imbalance
+hypertension
+hypertension dizziness
+imbalance
+imbalance acne
+infant
+infant constipation
+infant ear
+infant fever
+infection
+inflammation
+irregular
+irregular cycle
+irregular heartbeat
+irregular period
+irritability
+irritability poor
+irritation
+itching
+itching flakes
+itching pelvic
+itching redness
+itchy
+itchy patches
+itchy rash
+itchy red
+jaw
+jaw chest
+joint
+joint pain
+keep
+keep fluids
+kid
+kid headache
+kid mouth
+kid stomach
+left
+left arm
+legs
+legs swelling
+lethargy
+light
+light sensitivity
+lightheadedness
+lightheadedness spinning
+loss
+loss of
+low
+lower
+menstrual
+migraine
+mild
+mild fever
+missed
+nausea
+neck
+nose
+of
+one
+pain
+patches
+pelvic
+period
+period cramps
+poor
+pressure
+rash
+redness
+runny
+runny nose
+severe
+sinus
+skin
+sore
+sore throat
+stomach
+stress
+sweating
+swelling
+tension
+throat
+tightness
+tingling
+toddler
+urination pelvic
+vaginal
+vaginal discharge
+vertigo
+vertigo balance
+viral
+viral fatigue
+vision
+vision sound
+vomiting
+vomiting cannot
+vomiting light
+vomiting loose
+vomiting poor
+weakness
+weakness checkup
+weakness dizziness

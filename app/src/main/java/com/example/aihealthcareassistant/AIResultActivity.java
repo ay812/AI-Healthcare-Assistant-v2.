@@ -2,6 +2,7 @@ package com.example.aihealthcareassistant;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -24,18 +25,17 @@ public class AIResultActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ai_result);
 
-        View btnBack = findViewById(R.id.btnBackResult);
+        View btnBack = findViewById(R.id.btnBack);
         if (btnBack != null) {
             btnBack.setOnClickListener(v -> finish());
         }
 
         TextView tvCondition = findViewById(R.id.tvPredictedCondition);
-        TextView tvSubtext = findViewById(R.id.tvConditionSummary);
+        TextView tvSubtext = findViewById(R.id.tvConditionDesc);
         TextView tvUrgency = findViewById(R.id.tvUrgencyLevel);
         TextView tvSpecialist = findViewById(R.id.tvSpecialistName);
-        TextView tvAction2 = findViewById(R.id.tvActionTwo);
-        View doctorCard = findViewById(R.id.cardRecommendedDoctor);
-        View bookButton = findViewById(R.id.btnBookFromResult);
+        View doctorCard = findViewById(R.id.cardSpecialist);
+        View bookButton = findViewById(R.id.btnBookAppointment);
 
         Intent incoming = getIntent();
 
@@ -64,6 +64,13 @@ public class AIResultActivity extends AppCompatActivity {
 
         String summary = incoming != null ? incoming.getStringExtra("extra_summary") : null;
 
+        String confidence = incoming != null ? incoming.getStringExtra(EXTRA_CONFIDENCE) : null;
+        if (confidence == null || confidence.trim().isEmpty()) {
+            confidence = "N/A";
+        }
+
+        Log.d("AIResultDebug", "cond=" + condition + " | spec=" + specialist + " | conf=" + confidence);
+
         if (tvCondition != null && condition != null && !condition.trim().isEmpty()) {
             tvCondition.setText(condition);
         }
@@ -71,13 +78,10 @@ public class AIResultActivity extends AppCompatActivity {
             tvSubtext.setText(summary);
         }
         if (tvUrgency != null && urgency != null && !urgency.trim().isEmpty()) {
-            tvUrgency.setText("Urgency Level: " + urgency);
+            tvUrgency.setText(getString(R.string.urgency_level_format, urgency));
         }
         if (tvSpecialist != null && specialist != null && !specialist.trim().isEmpty()) {
             tvSpecialist.setText(specialist);
-        }
-        if (tvAction2 != null) {
-            tvAction2.setText("✓  Book an appointment if symptoms continue or worsen.");
         }
 
         String finalCondition = (condition != null && !condition.trim().isEmpty())

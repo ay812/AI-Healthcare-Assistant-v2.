@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -25,17 +26,38 @@ import java.util.Map;
 
 public class SymptomCheckerActivity extends AppCompatActivity {
 
+    public static final String EXTRA_CATEGORY = "extra_category";
     private static final String TAG = "SymptomCheckerDebug";
 
     private Interpreter tflite;
     private List<String> vocabList = new ArrayList<>();
     private Map<String, Integer> vocabIndexMap = new HashMap<>();
     private List<String> labelsList = new ArrayList<>();
+    private String selectedCategory = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_symptom_checker);
+
+        Intent incomingIntent = getIntent();
+        if (incomingIntent != null) {
+            String cat = incomingIntent.getStringExtra(EXTRA_CATEGORY);
+            if (cat == null || cat.trim().isEmpty()) {
+                cat = incomingIntent.getStringExtra("selected_category");
+            }
+            if (cat != null) {
+                selectedCategory = normalizeCategory(cat.trim());
+            }
+        }
+
+        int categoryViewId = getResources().getIdentifier("tvSelectedCategory", "id", getPackageName());
+        if (categoryViewId != 0) {
+            View vCat = findViewById(categoryViewId);
+            if (vCat instanceof TextView && !selectedCategory.isEmpty()) {
+                ((TextView) vCat).setText("Category: " + selectedCategory);
+            }
+        }
 
         initModelResources();
 
@@ -68,6 +90,14 @@ public class SymptomCheckerActivity extends AppCompatActivity {
                     intent.putExtra(AIResultActivity.EXTRA_SPECIALIST, result[2]);
                     intent.putExtra("extra_summary", result[3]);
                     intent.putExtra(AIResultActivity.EXTRA_CONFIDENCE, result[4]);
+                    intent.putExtra(EXTRA_CATEGORY, selectedCategory);
+
+                    Log.d(TAG, "cat=" + selectedCategory
+                            + " | q=" + query
+                            + " | cond=" + result[0]
+                            + " | spec=" + result[2]
+                            + " | conf=" + result[4]);
+
                     startActivity(intent);
                 } catch (Exception e) {
                     Log.e(TAG, "Failed to open AIResultActivity", e);
@@ -122,14 +152,15 @@ public class SymptomCheckerActivity extends AppCompatActivity {
     }
 
     private String[] predictWithTflite(String query) {
+        String cleaned = query.toLowerCase().replaceAll("[^a-z\\s]", " ").replaceAll("\\s+", " ").trim();
+
         if (tflite == null || vocabList.isEmpty() || labelsList.isEmpty()) {
-            return fallbackEvaluate(query);
+            return fallbackEvaluate(cleaned);
         }
 
         try {
             float[][] input = new float[1][vocabList.size()];
-            String cleaned = query.toLowerCase().replaceAll("[^a-z\\s]", " ");
-            String[] tokens = cleaned.trim().split("\\s+");
+            String[] tokens = cleaned.isEmpty() ? new String[0] : cleaned.split("\\s+");
 
             for (String token : tokens) {
                 Integer idx = vocabIndexMap.get(token);
@@ -150,85 +181,202 @@ public class SymptomCheckerActivity extends AppCompatActivity {
                 }
             }
 
-            String condition = labelsList.get(bestIdx);
-            int confidencePercent = Math.round(bestProb * 100f);
+            String rawLabel = labelsList.get(bestIdx);
+            String targetCategory = normalizeCategory(rawLabel);
+
+            boolean isCardiacEmergency = hasAny(cleaned,
+                    "chest pain", "shortness of breath", "heart attack", "radiating", "seene mein dard");
+
+            if (!selectedCategory.isEmpty() && !isCardiacEmergency) {
+                boolean keywordsMatch = matchesCategoryKeywords(selectedCategory, cleaned);
+                if (keywordsMatch || (!targetCategory.equals(selectedCategory) && bestProb < 0.70f)) {
+                    targetCategory = selectedCategory;
+                }
+            }
+
+            int confidencePercent = Math.max(1, Math.min(99, Math.round(bestProb * 100f)));
             String confidenceStr = confidencePercent + "%";
 
-            return mapConditionDetails(condition, confidenceStr);
+            String subCondition = refineSubCondition(targetCategory, cleaned);
+            return buildDetailsForCategory(targetCategory, subCondition, confidenceStr, cleaned);
         } catch (Exception e) {
             Log.e(TAG, "TFLite inference error", e);
             Toast.makeText(this, "Inference fallback: " + e.getMessage(), Toast.LENGTH_LONG).show();
-            return fallbackEvaluate(query);
+            return fallbackEvaluate(cleaned);
         }
     }
 
-    private String[] mapConditionDetails(String condition, String confidence) {
-        switch (condition) {
-            case "Cardiac Strain / Chest Discomfort":
-                return new String[]{
-                        condition,
-                        "High",
-                        "Cardiologist",
-                        "Chest discomfort or breathing changes should be evaluated promptly by a heart specialist.",
-                        confidence
-                };
-            case "Dermatological Irritation / Rash":
+    private String refineSubCondition(String category, String text) {
+        switch (category) {
+            case "Cardiologist":
+                if (hasAny(text, "bp", "blood pressure", "hypertension")) {
+                    return "Elevated Blood Pressure / Hypertension";
+                }
+                if (hasAny(text, "heartbeat", "palpitation", "skipping", "fast heart")) {
+                    return "Palpitations / Heart Rhythm Check";
+                }
+                if (hasAny(text, "shortness of breath", "breathless", "sans phool")) {
+                    return "Exertional Dyspnea / Cardiac Check";
+                }
+                return "Cardiac Strain / Chest Discomfort";
+
+            case "Dermatologist":
+                if (hasAny(text, "acne", "pimple", "dane")) {
+                    return "Acne / Follicular Inflammation";
+                }
+                if (hasAny(text, "eczema", "dry", "cracked")) {
+                    return "Eczema / Dry Dermatitis";
+                }
+                if (hasAny(text, "hives", "bumps", "ringworm")) {
+                    return "Urticaria / Fungal Patch Check";
+                }
+                return "Dermatological Irritation / Rash";
+
+            case "Neurologist":
+                if (hasAny(text, "migraine", "light sensitivity", "blurred")) {
+                    return "Migraine Episode";
+                }
+                if (hasAny(text, "numb", "tingling", "balance", "spinning")) {
+                    return "Neurological Sensory / Vertigo Check";
+                }
+                return "Tension Headache / Migraine";
+
+            case "Pediatrician":
+                if (hasAny(text, "vomit", "diarrhea", "dehydration", "ulti")) {
+                    return "Pediatric GI / Hydration Check";
+                }
+                if (hasAny(text, "wheezing", "cough", "ear pain")) {
+                    return "Pediatric Respiratory / ENT Check";
+                }
+                return "Pediatric Symptom Check";
+
+            case "Gynecologist":
+                if (hasAny(text, "bleeding", "irregular", "period")) {
+                    return "Menstrual Cycle Irregularity";
+                }
+                if (hasAny(text, "discharge", "itching")) {
+                    return "Gynecological Infection / Irritation";
+                }
+                return "Gynecological Symptom Review";
+
+            default:
+                if (hasAny(text, "throat", "runny nose", "cough", "gala")) {
+                    return "Upper Respiratory Viral Symptoms";
+                }
+                if (hasAny(text, "stomach", "nausea", "upset")) {
+                    return "Acute Gastritis / Viral GI";
+                }
+                return "Viral Infection / Flu";
+        }
+    }
+
+    private String[] buildDetailsForCategory(String category, String condition, String confidence, String text) {
+        switch (category) {
+            case "Cardiologist":
+                String urgency = hasAny(text, "chest pain", "radiating", "shortness of breath", "heart attack")
+                        ? "High" : "Moderate";
+                String summary = condition.contains("Blood Pressure")
+                        ? "High BP with dizziness needs regular BP monitoring and cardiac evaluation."
+                        : "Chest discomfort, rhythm changes, or breathing issues should be checked promptly by a cardiologist.";
+                return new String[]{condition, urgency, "Cardiologist", summary, confidence};
+
+            case "Dermatologist":
                 return new String[]{
                         condition,
                         "Low",
                         "Dermatologist",
-                        "Skin irritation or rashes are commonly assessed for allergic, environmental, or surface causes.",
+                        "Skin symptoms vary by trigger; avoid scratching and get an in-person skin exam.",
                         confidence
                 };
-            case "Tension Headache / Migraine":
+
+            case "Neurologist":
+                String neuroUrgency = hasAny(text, "numb", "tingling", "balance") ? "High" : "Moderate";
                 return new String[]{
                         condition,
-                        "Moderate",
+                        neuroUrgency,
                         "Neurologist",
-                        "Headaches or dizziness may relate to stress, dehydration, or neurological triggers.",
+                        "Headaches, dizziness, or sensory changes warrant neurological assessment.",
                         confidence
                 };
-            case "Pediatric Symptom Check":
+
+            case "Pediatrician":
+                String pedUrgency = hasAny(text, "dehydration", "wheezing", "breath") ? "High" : "Moderate";
                 return new String[]{
                         condition,
-                        "Moderate",
+                        pedUrgency,
                         "Pediatrician",
-                        "Children's symptoms benefit from timely pediatric review, rest, and fluid monitoring.",
+                        "Monitor fluids, temperature, and breathing closely; consult a pediatrician.",
                         confidence
                 };
-            case "Gynecological Symptom Review":
+
+            case "Gynecologist":
                 return new String[]{
                         condition,
                         "Moderate",
                         "Gynecologist",
-                        "Hormonal or pelvic symptoms can be reviewed with a specialist for personalized guidance.",
+                        "Pelvic or cycle-related symptoms are best reviewed with a gynecologist.",
                         confidence
                 };
+
             default:
                 return new String[]{
-                        "Viral Infection / Flu",
+                        condition,
                         "Low",
                         "General Physician",
-                        "This is usually caused by a virus and gets better in a few days with rest and fluids.",
+                        "Rest, hydration, and symptom tracking help; see a physician if fever persists.",
                         confidence
                 };
         }
     }
 
-    private String[] fallbackEvaluate(String inputText) {
-        String q = (inputText == null) ? "" : inputText.toLowerCase();
-        if (q.contains("chest") || q.contains("heart") || q.contains("breath")) {
-            return mapConditionDetails("Cardiac Strain / Chest Discomfort", "80%");
-        } else if (q.contains("skin") || q.contains("rash") || q.contains("itch")) {
-            return mapConditionDetails("Dermatological Irritation / Rash", "80%");
-        } else if (q.contains("headache") || q.contains("migraine") || q.contains("dizzy")) {
-            return mapConditionDetails("Tension Headache / Migraine", "80%");
-        } else if (q.contains("child") || q.contains("baby") || q.contains("kid")) {
-            return mapConditionDetails("Pediatric Symptom Check", "80%");
-        } else if (q.contains("period") || q.contains("cramp") || q.contains("pelvic")) {
-            return mapConditionDetails("Gynecological Symptom Review", "80%");
+    private String normalizeCategory(String cat) {
+        if (cat == null) return "";
+        String c = cat.toLowerCase().trim();
+        if (c.contains("gyne")) return "Gynecologist";
+        if (c.contains("derm") || c.contains("skin")) return "Dermatologist";
+        if (c.contains("cardio") || c.contains("heart")) return "Cardiologist";
+        if (c.contains("neuro") || c.contains("brain")) return "Neurologist";
+        if (c.contains("pedia") || c.contains("child")) return "Pediatrician";
+        if (c.contains("general") || c.contains("physician")) return "General Physician";
+        return cat.trim();
+    }
+
+    private boolean matchesCategoryKeywords(String category, String text) {
+        switch (category) {
+            case "Gynecologist":
+                return hasAny(text, "cramps", "cramp", "period", "pelvic", "bleeding", "pregnancy", "discharge");
+            case "Dermatologist":
+                return hasAny(text, "rash", "itch", "itching", "skin", "acne", "redness", "dry", "dane", "khujli");
+            case "Cardiologist":
+                return hasAny(text, "chest", "heart", "heartbeat", "palpitation", "bp", "pressure", "seene");
+            case "Neurologist":
+                return hasAny(text, "headache", "migraine", "dizzy", "dizziness", "numb", "tingling", "chakkar");
+            case "Pediatrician":
+                return hasAny(text, "child", "baby", "infant", "kid", "ear pain", "bachay", "ulti");
+            case "General Physician":
+                return hasAny(text, "fever", "cough", "cold", "throat", "flu", "fatigue", "body ache", "bukhar");
+            default:
+                return false;
         }
-        return mapConditionDetails("Viral Infection / Flu", "80%");
+    }
+
+    private boolean hasAny(String text, String... words) {
+        for (String w : words) {
+            if (text.contains(w)) return true;
+        }
+        return false;
+    }
+
+    private String[] fallbackEvaluate(String q) {
+        String cat = "General Physician";
+        if (hasAny(q, "chest", "heart", "breath", "bp", "pressure")) cat = "Cardiologist";
+        else if (hasAny(q, "skin", "rash", "itch", "acne")) cat = "Dermatologist";
+        else if (hasAny(q, "headache", "migraine", "dizzy", "numb")) cat = "Neurologist";
+        else if (hasAny(q, "child", "baby", "kid")) cat = "Pediatrician";
+        else if (hasAny(q, "period", "cramp", "pelvic")) cat = "Gynecologist";
+
+        String sub = refineSubCondition(cat, q);
+        return buildDetailsForCategory(cat, sub, "80%", q);
     }
 
     @Override

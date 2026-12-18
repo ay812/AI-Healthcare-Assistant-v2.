@@ -1,6 +1,6 @@
-Cardiac Strain / Chest Discomfort
-Dermatological Irritation / Rash
-Tension Headache / Migraine
-Pediatric Symptom Check
-Gynecological Symptom Review
-Viral Infection / Flu
+Cardiologist
+Dermatologist
+General Physician
+Gynecologist
+Neurologist
+Pediatrician
